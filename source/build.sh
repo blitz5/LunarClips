@@ -26,5 +26,6 @@ BUNDLE=""
   -r:System.Windows.Forms.dll -r:System.Drawing.dll -r:System.Core.dll -r:Microsoft.VisualBasic.dll -r:System.Xaml.dll \
   "-r:$WPF\PresentationFramework.dll" "-r:$WPF\PresentationCore.dll" "-r:$WPF\WindowsBase.dll" "-r:$WPF\System.Speech.dll" \
   -r:System.ServiceProcess.dll -r:System.IO.Compression.dll -r:System.Web.Extensions.dll "-r:$FWWIN\System.Runtime.dll" \
+  -r:System.Management.dll -r:System.Security.dll \
   "-r:$WINMD\Windows.Foundation.winmd" "-r:$WINMD\Windows.Media.winmd" "-r:$WINMD\Windows.Storage.winmd" \
   *.cs
