@@ -85,7 +85,7 @@ app.post('/auth/login', async (req, res) => {
     await db.execute({ sql: 'INSERT INTO tokens (token, user_id, hwid, expires_at) VALUES (?, ?, ?, ?)', args: [token, user.id, hwid, expires()] });
 
     res.json({ token, username: user.username, expires_in_days: TOKEN_DAYS });
-  } catch (e) { console.error(e); res.status(500).json({ error: 'server error' }); }
+  } catch (e) { console.error('login error:', e.message, e.stack); res.status(500).json({ error: 'server error', detail: e.message }); }
 });
 
 app.post('/auth/validate', async (req, res) => {
