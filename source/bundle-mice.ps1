@@ -5,6 +5,7 @@ $zip = Join-Path $out "mice.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 $pngs = Get-ChildItem $From -Filter "*.png"
 if ($pngs.Count -eq 0) { throw "No PNG files in $From" }
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 $tmp = Join-Path $env:TEMP "sovereign-mice-pack"; if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
 New-Item -ItemType Directory -Force $tmp | Out-Null
 foreach ($f in $pngs) {
