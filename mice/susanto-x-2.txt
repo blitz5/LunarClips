@@ -1,0 +1,8 @@
+name: Susanto-X 2.0
+about: Pulsar
+words: susanto brothers x2 black pink wireless
+order: 190
+left: 7 -5, 49.2 -5, 49.2 46.4, 12 46.4, 8.8 44.5, 7.8 38, 7.2 22, 7.2 10
+wheel: 45 12.6, 55 12.6, 55 27, 45 27
+back: 1 47, 4.2 47, 5.4 61, 2 61.5
+front: 0 31, 4.2 31, 4.2 45, 1.5 45

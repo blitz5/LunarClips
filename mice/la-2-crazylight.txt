@@ -1,0 +1,8 @@
+name: LA-2 CrazyLight
+about: Pulsar
+words: wireless black low
+order: 170
+left: 7.2 -5, 49.2 -5, 49.2 45.4, 12 45.4, 9 44, 7.9 40, 7.1 24, 7.8 8
+wheel: 44.5 13.5, 55.5 13.5, 55.5 26.5, 44.5 26.5
+back: 3 48, 6 48, 6.6 62, 3.6 62
+front: 2.5 33, 5 33, 5.5 46.3, 3 46.3

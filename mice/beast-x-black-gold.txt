@@ -1,0 +1,8 @@
+name: Beast X V2, gold
+about: WLmouse
+words: v2 magnesium skeleton wireless
+order: 280
+left: -5 -5, 41 -5, 41 30.5, 49.2 30.5, 49.2 50, 40 49.7, 25 47.8, 12 45.5, 4 43, -5 41
+wheel: 43.5 12.8, 56.5 12.8, 56.5 29, 43.5 29
+back: 2 45, 5 45, 6.6 57, 4 57.5
+front: 0 31, 3 31, 4.2 43, 1 43

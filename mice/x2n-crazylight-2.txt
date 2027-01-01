@@ -1,0 +1,8 @@
+name: X2N CrazyLight 2
+about: Pulsar
+words: wireless black
+order: 100
+left: 7.5 -5, 49.2 -5, 49.2 43.7, 13 43.7, 10 42, 8.8 36, 7.6 22, 7.4 11
+wheel: 44 12.5, 56 12.5, 56 27, 44 27
+back: 3.5 45, 6.6 45, 8.2 58, 5 58.5
+front: 1.5 31, 5.2 31, 5.6 43.5, 2.5 43.5

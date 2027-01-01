@@ -1,0 +1,8 @@
+name: JingggX
+about: Pulsar
+words: jingggx x2 white red wireless signature
+order: 210
+left: 0 -5, 49.4 -5, 49.4 45.2, 12 45.2, 8.6 43.5, 7.4 40, 5.2 26, 3.2 14, 2 9
+wheel: 44.5 12.5, 55.5 12.5, 55.5 27.4, 44.5 27.4
+back: 1 47, 4.2 47, 5.7 59.5, 2 60
+front: 0 33, 3 33, 3.2 45, 0.5 45

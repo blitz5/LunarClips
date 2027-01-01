@@ -1,0 +1,8 @@
+name: CarpeX
+about: Pulsar
+words: carpe signature red wireless
+order: 220
+left: 6.4 -5, 49.2 -5, 49.2 44.3, 13 44, 10 42.6, 8.8 38, 7.1 22, 6.6 6
+wheel: 44 13, 56 13, 56 27.5, 44 27.5
+back: 1 46.5, 4.2 46.5, 6.2 60, 3 60.5
+front: 0 31, 3 31, 4.2 45, 1 45

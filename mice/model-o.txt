@@ -1,0 +1,8 @@
+name: Model O
+about: Glorious
+words: classic wireless honeycomb holes rgb black
+order: 90
+left: -5 -5, 40.6 -5, 40.6 27, 48.6 27, 48.6 49.3, 35 48.6, 26 47.4, 17 45.8, 10 43.9, 4.6 41.6, -5 40
+wheel: 43 10, 57 10, 57 25.5, 43 25.5
+back: 2.5 42.2, 4.9 42.2, 6 53.7, 4 53.5
+front: 2 30, 4.2 30, 4.8 41, 2.5 41

@@ -1,0 +1,8 @@
+name: FS-1, silver
+about: Pulsar
+words: fs1 esports wireless grey white
+order: 250
+left: 9.6 -5, 49.2 -5, 49.2 43, 20 43, 14.5 41.5, 11.6 38, 10 30, 9.2 18, 9.8 7
+wheel: 45 10.6, 55 10.6, 55 23.4, 45 23.4
+back: 4 44, 6.7 44, 7.2 56, 4.5 56.5
+front: 3 31, 6.2 31, 6.6 42, 4 42

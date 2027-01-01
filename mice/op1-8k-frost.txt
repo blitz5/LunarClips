@@ -1,0 +1,8 @@
+name: OP1 8K, dark frost
+about: Endgame Gear
+words: op1k op1 v2 wired see through black
+order: 290
+left: 8.6 5, 44 5, 44 11.3, 49.2 11.3, 49.2 45.9, 13.5 45.9, 10.8 44.5, 9.7 40, 8.8 28, 8.7 17
+wheel: 44.4 21, 55.6 21, 55.6 33, 44.4 33
+back: 2.5 52.3, 6 52.3, 6.4 64.5, 4 65.5, 2.6 60
+front: 2.5 39, 6 39, 6 50.2, 2 50.2
