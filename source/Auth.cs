@@ -9,7 +9,7 @@ namespace Sovereign
 {
     static class Auth
     {
-        const string DefaultServer = "http://YOUR_VPS_IP:3800";
+        const string DefaultServer = "https://sovereign-auth.onrender.com";
         static string server;
         public static string Server { get { return server ?? DefaultServer; } set { server = value; } }
 
