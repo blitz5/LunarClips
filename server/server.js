@@ -72,14 +72,14 @@ app.post('/auth/login', async (req, res) => {
     if (hash(password, user.salt) !== user.pass_hash) return res.status(401).json({ error: 'invalid credentials' });
 
     if (!user.hwid) {
-      await db.execute({ sql: 'UPDATE users SET hwid = ?, last_login = datetime("now") WHERE id = ?', args: [hwid, user.id] });
+      await db.execute({ sql: "UPDATE users SET hwid = ?, last_login = datetime('now') WHERE id = ?", args: [hwid, user.id] });
     } else if (user.hwid !== hwid) {
       return res.status(403).json({ error: 'hwid mismatch', detail: 'This account is bound to another machine. Contact support to reset.' });
     } else {
-      await db.execute({ sql: 'UPDATE users SET last_login = datetime("now") WHERE id = ?', args: [user.id] });
+      await db.execute({ sql: "UPDATE users SET last_login = datetime('now') WHERE id = ?", args: [user.id] });
     }
 
-    await db.execute({ sql: 'DELETE FROM tokens WHERE user_id = ? AND expires_at < datetime("now")', args: [user.id] });
+    await db.execute({ sql: "DELETE FROM tokens WHERE user_id = ? AND expires_at < datetime('now')", args: [user.id] });
 
     const token = newToken();
     await db.execute({ sql: 'INSERT INTO tokens (token, user_id, hwid, expires_at) VALUES (?, ?, ?, ?)', args: [token, user.id, hwid, expires()] });
