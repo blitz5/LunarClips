@@ -20,4 +20,7 @@ FFmpeg is free software licensed under the [GNU General Public License v3](https
 Its source code is available from [ffmpeg.org](https://ffmpeg.org/download.html), and the build used here comes from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/), which links the exact source and build configuration.
 FFmpeg is a trademark of Fabrice Bellard. Sovereign is not affiliated with the FFmpeg project.
 
+The Microphone tab runs on [Equalizer APO](https://sourceforge.net/projects/equalizerapo/) 1.4.2 by Jonas Thedering, unchanged and as a program of its own. It is free software under the
+[GNU General Public License v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt) or later. Its source code is attached to each release as EqualizerAPO-src-1.4.2.zip.
+
 The welcome voice was made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache License 2.0).
