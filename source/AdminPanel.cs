@@ -15,7 +15,7 @@ namespace Sovereign
 {
     partial class LoaderWindow
     {
-        public const double AdminH = 420;
+        public const double AdminH = 370;
         static readonly Brush AdminBg = Ink.B(Ink.Hex("#19191C"));
         static readonly Brush AdminBorder = Ink.B(Ink.Hex("#2C2C31"));
         static readonly Brush AdminHover = Ink.B(Ink.Hex("#232328"));
@@ -137,19 +137,19 @@ namespace Sovereign
             {
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 Width = BarW, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
-                Margin = new Thickness(Pad, 64, 0, 0), MaxHeight = 210
+                Margin = new Thickness(Pad, 64, 0, 0), MaxHeight = 150
             };
             userList = new StackPanel();
             scroll.Content = userList;
             admin.Children.Add(scroll);
 
             // divider
-            admin.Children.Add(At(new Border { Width = BarW, Height = 1, Background = AdminBorder }, Pad, 290));
+            admin.Children.Add(At(new Border { Width = BarW, Height = 1, Background = AdminBorder }, Pad, 228));
 
             // create section
             var addIcon = UI.Glyph("\uE710", 10); addIcon.Foreground = Faint;
-            admin.Children.Add(At(addIcon, Pad, 302));
-            admin.Children.Add(At(new SharpText("new user", 10, false, Plain), Pad + 18, 300));
+            admin.Children.Add(At(addIcon, Pad, 240));
+            admin.Children.Add(At(new SharpText("new user", 10, false, Plain), Pad + 18, 238));
 
             // username input
             var userField = Sunken(Half, 26);
@@ -168,7 +168,7 @@ namespace Sovereign
             AutomationProperties.SetName(adminUser, "New username");
             ug.Children.Add(adminUser);
             userField.Child = ug;
-            admin.Children.Add(At(userField, Pad, 318));
+            admin.Children.Add(At(userField, Pad, 256));
 
             // password input
             var passField = Sunken(Half, 26);
@@ -187,7 +187,7 @@ namespace Sovereign
             AutomationProperties.SetName(adminPass, "New password");
             pg.Children.Add(adminPass);
             passField.Child = pg;
-            admin.Children.Add(At(passField, Pad + Half + 8, 318));
+            admin.Children.Add(At(passField, Pad + Half + 8, 256));
 
             // focus highlights
             Brush calm = userField.BorderBrush, lit2 = Ink.B(Ink.Hex("#9A9AA1"));
@@ -200,10 +200,10 @@ namespace Sovereign
 
             // create button
             var create = MakeKey("+ create", BarW, () => CreateUser());
-            admin.Children.Add(At(create, Pad, 352));
+            admin.Children.Add(At(create, Pad, 290));
 
             // footer
-            admin.Children.Add(Middle(new SharpText("esc to close", 9, false, Ink.B(Ink.Hex("#555559"))), 390));
+            admin.Children.Add(Middle(new SharpText("esc to close", 9, false, Ink.B(Ink.Hex("#555559"))), 330));
         }
 
         void RefreshUsers()
