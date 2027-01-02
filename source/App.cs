@@ -87,17 +87,6 @@ namespace Sovereign
             app.DispatcherUnhandledException += (s, e) => { Log.Write("UI error: " + e.Exception); e.Handled = true; };
             AppDomain.CurrentDomain.UnhandledException += (s, e) => Log.Write("Fatal: " + e.ExceptionObject);
 
-            if (!snapshot)
-            {
-                var saved = Auth.ValidateSaved();
-                if (!saved.Ok)
-                {
-                    var login = new LoginWindow();
-                    if (login.ShowDialog() != true) { app.Shutdown(); GC.KeepAlive(mutex); return; }
-                }
-                Log.Write("Authenticated as " + Auth.Username);
-            }
-
             LoaderWindow.OnThisThread();
             var core = new Core();
             if (trial) core.StartTrial(cmd == "--start-test" && args.Length > 2 ? args[2] : "");

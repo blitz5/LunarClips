@@ -13,8 +13,8 @@ using System.Threading;
 using WF = System.Windows.Forms;
 
 // The version every update is compared against. Bump it for each release.
-[assembly: AssemblyVersion("1.8.5")]
-[assembly: AssemblyFileVersion("1.8.5")]
+[assembly: AssemblyVersion("1.8.6")]
+[assembly: AssemblyFileVersion("1.8.6")]
 [assembly: AssemblyTitle("Sovereign")]
 [assembly: AssemblyProduct("Sovereign")]
 [assembly: AssemblyDescription("Instant replay and screen recorder")]
