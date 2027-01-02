@@ -356,9 +356,13 @@ namespace Sovereign
             EnhancementsKey = AppKey(mouse, "enhancements", "Mouse, keyboard, macros and microphone", MainWindow.TweaksApp);
             picks.Children.Add(At(SovereignKey, Pad, 161));
             picks.Children.Add(Right(EnhancementsKey, Pad, 161));
-            var adminBtn = MakeKey("\u2605", 30, () => ShowAdmin(!InAdmin));
-            adminBtn.ToolTip = "admin"; adminBtn.Visibility = Visibility.Collapsed;
-            picks.Children.Add(Right(adminBtn, Pad, 195));
+            var adminIcon = UI.Glyph("\uE7EF", 10); adminIcon.Foreground = Faint;
+            var adminBtn = new Button { Style = UI.S("BareBtn"), Width = 18, Height = 18, Content = adminIcon, Cursor = Cursors.Hand, ToolTip = "admin", Opacity = 0.5 };
+            adminBtn.MouseEnter += (s3, e3) => adminBtn.Opacity = 1;
+            adminBtn.MouseLeave += (s3, e3) => adminBtn.Opacity = 0.5;
+            adminBtn.Click += (s3, e3) => ShowAdmin(!InAdmin);
+            adminBtn.Visibility = Visibility.Collapsed;
+            picks.Children.Add(At(adminBtn, Pad, 195));
             Loaded += (s2, e2) => { if (core.S.ProfileName == "tomb") adminBtn.Visibility = Visibility.Visible; };
             work.Children.Add(picks);
             loading.Children.Add(work);
