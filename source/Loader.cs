@@ -76,6 +76,8 @@ namespace Sovereign
             BuildLogin();
             box.Children.Add(loading);
             box.Children.Add(login);
+            admin.Visibility = Visibility.Collapsed;
+            box.Children.Add(admin);
             box.RenderTransform = nudge;
             Paint();
             bool authed = Auth.ValidateSaved().Ok;
@@ -95,7 +97,8 @@ namespace Sovereign
 
             PreviewKeyDown += (s, e) =>
             {
-                if (e.Key == Key.Escape) { e.Handled = true; if (InAbout) ShowAbout(false); else if (InSettings) ShowSettings(false); else Close(); }
+                if (e.Key == Key.Escape) { e.Handled = true; if (InAdmin) ShowAdmin(false); else if (InAbout) ShowAbout(false); else if (InSettings) ShowSettings(false); else Close(); }
+                else if (e.Key == Key.A && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift)) { e.Handled = true; ShowAdmin(!InAdmin); }
                 else if (e.Key == Key.Enter && Waits && !(Keyboard.FocusedElement is ButtonBase)) { e.Handled = true; Pick(null); }
             };
             Deactivated += (s, e) => Rest(true);

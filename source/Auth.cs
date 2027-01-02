@@ -158,7 +158,7 @@ namespace Sovereign
             try { if (File.Exists(tokenFile)) File.Delete(tokenFile); } catch { }
         }
 
-        static string JsonString(string s)
+        internal static string JsonString(string s)
         {
             return "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") + "\"";
         }
