@@ -283,10 +283,10 @@ namespace Sovereign
 
             row.Child = grid;
 
-            var menu = new ContextMenu();
+            var menu = new ContextMenu { Background = Ink.B(Ink.Hex("#1E1E22")), BorderBrush = AdminBorder, BorderThickness = new Thickness(1), Padding = new Thickness(2) };
             menu.Items.Add(MenuItem("Reset HWID", () => AdminAction("/admin/reset-hwid", "{\"username\":" + Auth.JsonString(u.Username) + "}", key)));
             menu.Items.Add(MenuItem(u.Banned ? "Unban" : "Ban", () => AdminAction("/admin/ban", "{\"username\":" + Auth.JsonString(u.Username) + ",\"banned\":" + (u.Banned ? "false" : "true") + "}", key)));
-            menu.Items.Add(new Separator());
+            menu.Items.Add(new Separator { Background = AdminBorder, Margin = new Thickness(4, 2, 4, 2) });
             menu.Items.Add(MenuItem("Change Password", () => ChangePassword(u.Username, key)));
             menu.Items.Add(MenuItem("Delete", () => DeleteUser(u.Username, key)));
 
@@ -302,7 +302,9 @@ namespace Sovereign
 
         MenuItem MenuItem(string text, Action click)
         {
-            var m = new MenuItem { Header = text, FontSize = 11, Foreground = Brushes.White };
+            var m = new MenuItem { Header = text, FontSize = 11, FontFamily = SharpText.Font, Foreground = Plain, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(8, 4, 16, 4) };
+            m.MouseEnter += (s, e) => { m.Background = AdminHover; m.Foreground = Bright; };
+            m.MouseLeave += (s, e) => { m.Background = Brushes.Transparent; m.Foreground = Plain; };
             m.Click += (s, e) => click();
             return m;
         }
