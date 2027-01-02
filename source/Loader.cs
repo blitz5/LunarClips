@@ -52,7 +52,7 @@ namespace Sovereign
         Brush lit;
         string trouble = "", page;
         Action<string> done;            // opens what you picked: a page, MainWindow.TweaksApp, or null for Sovereign as it always starts
-        bool ready, picked, byItself, signingIn, finishing, closed;
+        bool ready, picked, byItself, signingIn, finishing, closed, loadingDone;
 
         public LoaderWindow(Core core)
         {
@@ -78,9 +78,20 @@ namespace Sovereign
             box.Children.Add(login);
             box.RenderTransform = nudge;
             Paint();
-            bool authed = core.SignedIn && Auth.ValidateSaved().Ok;
-            ShowPicks(authed);
-            if (authed && !Asks) Choose();
+            bool authed = Auth.ValidateSaved().Ok;
+            if (authed)
+            {
+                ShowPicks(core.SignedIn);
+                if (core.SignedIn && !Asks) Choose();
+            }
+            else
+            {
+                loading.Visibility = Visibility.Collapsed;
+                login.Visibility = Visibility.Visible;
+                signingIn = true;
+                Grow(LoginH);
+                Loaded += (s2, e2) => Dispatcher.BeginInvoke(new Action(() => { NameField.Focus(); NameField.CaretIndex = NameField.Text.Length; }), System.Windows.Threading.DispatcherPriority.Input);
+            }
 
             PreviewKeyDown += (s, e) =>
             {
@@ -633,6 +644,7 @@ namespace Sovereign
             await Task.Delay(needLogin() ? 120 : 220);
             if (closed) return;
             ready = true;
+            loadingDone = true;
             if (needLogin()) { SignIn(); return; }
             if (trouble.Length > 0) { picked = byItself = false; Mark(); }     // so you can read it first
             if (picked && !byItself && !InSettings) { Finish(); return; }
@@ -787,19 +799,26 @@ namespace Sovereign
                         Shake();
                         return;
                     }
-                    bool first = S.ProfileName.Length == 0;
                     S.ProfileName = n; S.RememberMe = Remember.IsChecked == true; S.SignedIn = true;
                     S.Save();
                     Log.Write("Authenticated as " + Auth.Username);
                     signingIn = false;
                     login.Visibility = Visibility.Collapsed;
                     loading.Visibility = Visibility.Visible;
-                    fill.BeginAnimation(WidthProperty, null);
-                    fill.Width = BarW - 4;
-                    percent.Text = "100%";
-                    ShowPicks(true);
-                    WaitForYou(first);
-                    if (!Asks && trouble.Length == 0) OpenItself();
+                    if (loadingDone)
+                    {
+                        ready = true;
+                        fill.BeginAnimation(WidthProperty, null);
+                        fill.Width = BarW - 4;
+                        percent.Text = "100%";
+                        ShowPicks(true);
+                        WaitForYou(false);
+                        if (!Asks && trouble.Length == 0) OpenItself();
+                    }
+                    else
+                    {
+                        Grow(LoadH);
+                    }
                 }));
             });
         }
