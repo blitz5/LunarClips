@@ -23,7 +23,7 @@ namespace Sovereign
         static readonly Brush RedDot = Ink.B(Ink.Hex("#F0686C"));
         static readonly Brush YellowDot = Ink.B(Ink.Hex("#FACC15"));
 
-        Canvas admin = new Canvas();
+        Grid admin = new Grid();
         bool InAdmin;
         StackPanel userList;
         SharpText adminStatus, adminCount;
@@ -39,6 +39,7 @@ namespace Sovereign
             loading.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
             login.Visibility = Visibility.Collapsed;
             admin.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+            name.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
             if (on)
             {
                 BuildAdmin();
