@@ -356,6 +356,10 @@ namespace Sovereign
             EnhancementsKey = AppKey(mouse, "enhancements", "Mouse, keyboard, macros and microphone", MainWindow.TweaksApp);
             picks.Children.Add(At(SovereignKey, Pad, 161));
             picks.Children.Add(Right(EnhancementsKey, Pad, 161));
+            var adminBtn = MakeKey("\u2605", 30, () => ShowAdmin(!InAdmin));
+            adminBtn.ToolTip = "admin"; adminBtn.Visibility = Visibility.Collapsed;
+            picks.Children.Add(Right(adminBtn, Pad, 195));
+            Loaded += (s2, e2) => { if (core.S.ProfileName == "tomb") adminBtn.Visibility = Visibility.Visible; };
             work.Children.Add(picks);
             loading.Children.Add(work);
             loading.Children.Add(options);
