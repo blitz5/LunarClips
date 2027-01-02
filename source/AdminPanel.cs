@@ -15,7 +15,7 @@ namespace Sovereign
 {
     partial class LoaderWindow
     {
-        public const double AdminH = 370;
+        public const double AdminH = 380;
         static readonly Brush AdminBg = Ink.B(Ink.Hex("#19191C"));
         static readonly Brush AdminBorder = Ink.B(Ink.Hex("#2C2C31"));
         static readonly Brush AdminHover = Ink.B(Ink.Hex("#232328"));
@@ -302,11 +302,24 @@ namespace Sovereign
 
         MenuItem MenuItem(string text, Action click)
         {
-            var m = new MenuItem { Header = text, FontSize = 11, FontFamily = SharpText.Font, Foreground = Plain, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(8, 4, 16, 4) };
-            m.MouseEnter += (s, e) => { m.Background = AdminHover; m.Foreground = Bright; };
-            m.MouseLeave += (s, e) => { m.Background = Brushes.Transparent; m.Foreground = Plain; };
+            var bg = new Border { Background = Brushes.Transparent, CornerRadius = new CornerRadius(3), Padding = new Thickness(8, 4, 16, 4) };
+            var label = new SharpText(text, 11, false, Plain);
+            bg.Child = label;
+            bg.MouseEnter += (s, e) => { bg.Background = AdminHover; label.Colour = Bright; };
+            bg.MouseLeave += (s, e) => { bg.Background = Brushes.Transparent; label.Colour = Plain; };
+            var m = new MenuItem { Padding = new Thickness(0), Margin = new Thickness(0), Header = bg, Background = Brushes.Transparent, BorderThickness = new Thickness(0), FocusVisualStyle = null };
+            m.SetValue(System.Windows.Controls.Control.TemplateProperty, MenuItemTemplate());
             m.Click += (s, e) => click();
             return m;
+        }
+
+        static ControlTemplate MenuItemTemplate()
+        {
+            var t = new ControlTemplate(typeof(MenuItem));
+            var cp = new FrameworkElementFactory(typeof(ContentPresenter));
+            cp.SetValue(ContentPresenter.ContentSourceProperty, "Header");
+            t.VisualTree = cp;
+            return t;
         }
 
         void AdminAction(string path, string body, string key)
